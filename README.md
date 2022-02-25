@@ -20,6 +20,10 @@
 * 溯源演示地址：http://localhost/c?c=xxx
     c=后面字符串为二维码，可在管理端赋码管理菜单获取，或管理端赋码管理扫码体验；
 
+### 项目地址：
+* gitee：https://gitee.com/qrcode_project/ewem
+* github：https://github.com/yiwuyima/ewem
+
 ### 开源版，请遵守Apache License2.0 协议，仅限学习交流，禁止商用。
 
 #### 开源&商业区别
