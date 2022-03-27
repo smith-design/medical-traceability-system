@@ -23,6 +23,7 @@
 ### 项目地址：
 * gitee：https://gitee.com/qrcode_project/ewem
 * github：https://github.com/yiwuyima/ewem
+* 操作文档：https://yiwuyima.github.io/docs/
 
 ### 开源版，请遵守Apache License2.0 协议，仅限学习交流，禁止商用。
 
