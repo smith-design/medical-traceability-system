@@ -5,7 +5,7 @@
 
 ## 内置功能(商业版)
 <img src="https://img-blog.csdnimg.cn/b71e438718d44aa585bcbee4c79f96f4.png" alt="内置功能"/>
-
+![商业版](ewem-ui/src/assets/images/%E5%95%86%E4%B8%9A%E7%89%88.png)
 #### 系统演示(商业版)
 * 后端演示地址：http://49.234.212.77
 * 后端账号密码：test/ewem123
