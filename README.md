@@ -3,15 +3,13 @@
 ##### 大企业根据自己的经营特点定制开发。但中小企业很难找到符合自身需求的标准化产品，定制化开发的高成本也让中小企业望而却步。
 ##### 故开发一套应用一物一码的轮子，欢迎各位 Star。
 
-## 内置功能
-<img src="https://s1.328888.xyz/2022/08/13/TKsHi.png" alt="内置功能"/>
 
 #### 系统演示(商业版)
-* 后端演示地址：http://49.234.212.77
+* 后端演示地址：http://demo.ewem.vip
 * 后端账号密码：test/ewem123
-* H5模拟环节流转体验地址(微信中打开)：http://49.234.212.77/h5
+* H5模拟环节流转体验地址(微信中打开)：http://demo.ewem.vip/h5
 * H5账号密码：h5/ewem123
-* 溯源演示地址：http://49.234.212.77/c?c=TBRFEZRB7698YT56BT  可在管理端码管理扫码体验；
+* 溯源演示地址：http://demo.ewem.vip/c?c=TBRFEZRB7698YT56BT  可在管理端码管理扫码体验；
 
 
 #### 本地演示(开源版)
@@ -22,7 +20,6 @@
 ### 项目地址：
 * gitee：https://gitee.com/qrcode_project/ewem
 * github：https://github.com/yiwuyima/ewem
-* 操作文档：https://yiwuyima.github.io/docs/
 
 ### 开源版请遵守Apache License2.0 协议，仅限学习交流，禁止商用，禁止商用。转载需注明出处；
 
