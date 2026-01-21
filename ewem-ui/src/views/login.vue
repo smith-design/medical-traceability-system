@@ -1,7 +1,38 @@
 <template>
   <div class="login">
+    <!-- 左侧介绍区域 -->
+    <div class="login-left">
+      <div class="login-left-content">
+        <div class="logo-area">
+          <i class="el-icon-first-aid-kit"></i>
+        </div>
+        <h1>医疗产品溯源防伪系统</h1>
+        <p class="subtitle">Medical Product Traceability & Anti-counterfeiting System</p>
+        <div class="features">
+          <div class="feature-item">
+            <i class="el-icon-check"></i>
+            <span>一物一码，全程追溯</span>
+          </div>
+          <div class="feature-item">
+            <i class="el-icon-check"></i>
+            <span>防伪验真，保障安全</span>
+          </div>
+          <div class="feature-item">
+            <i class="el-icon-check"></i>
+            <span>数据分析，智能监管</span>
+          </div>
+          <div class="feature-item">
+            <i class="el-icon-check"></i>
+            <span>符合国家药品追溯标准</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右侧登录区域 -->
+    <div class="login-right">
     <el-form ref="loginForm" :model="loginForm" :rules="loginRules" class="login-form">
-      <h3 class="title">若依后台管理系统</h3>
+      <h3 class="title">用户登录</h3>
+      <p class="login-tip">欢迎使用医疗产品溯源防伪管理平台</p>
       <el-form-item prop="username">
         <el-input v-model="loginForm.username" type="text" auto-complete="off" placeholder="账号">
           <svg-icon slot="prefix" icon-class="user" class="el-input__icon input-icon" />
@@ -49,9 +80,10 @@
         </div>
       </el-form-item>
     </el-form>
+    </div>
     <!--  底部  -->
     <div class="el-login-footer">
-      <span>Copyright © 2018-2021 ruoyi.vip All Rights Reserved.</span>
+      <span>Copyright © 2024 医疗产品溯源防伪系统 All Rights Reserved. | 保障医疗安全 守护生命健康</span>
     </div>
   </div>
 </template>
@@ -154,49 +186,137 @@ export default {
 <style rel="stylesheet/scss" lang="scss">
 .login {
   display: flex;
-  justify-content: center;
-  align-items: center;
   height: 100%;
-  background-image: url("../assets/images/login-background.jpg");
-  background-size: cover;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
 }
+
+.login-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  
+  .login-left-content {
+    max-width: 500px;
+    color: white;
+    
+    .logo-area {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+      
+      i {
+        font-size: 40px;
+        color: white;
+      }
+    }
+    
+    h1 {
+      font-size: 36px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      font-size: 16px;
+      opacity: 0.8;
+      margin-bottom: 40px;
+    }
+    
+    .features {
+      .feature-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        font-size: 16px;
+        
+        i {
+          width: 24px;
+          height: 24px;
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-right: 12px;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+.login-right {
+  width: 480px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
 .title {
-  margin: 0px auto 30px auto;
+  margin: 0px auto 10px auto;
   text-align: center;
-  color: #707070;
+  color: #1e3c72;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.login-tip {
+  font-size: 14px;
+  text-align: center;
+  color: #999;
+  margin-bottom: 30px;
 }
 
 .login-form {
-  border-radius: 6px;
-  background: #ffffff;
-  width: 400px;
-  padding: 25px 25px 5px 25px;
+  width: 100%;
+  max-width: 360px;
+  
   .el-input {
-    height: 38px;
+    height: 44px;
     input {
-      height: 38px;
+      height: 44px;
+      border-radius: 8px;
     }
   }
   .input-icon {
-    height: 39px;
-    width: 14px;
+    height: 44px;
+    width: 16px;
     margin-left: 2px;
   }
+  
+  .el-button--primary {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border: none;
+    border-radius: 8px;
+    height: 44px;
+    font-size: 16px;
+    
+    &:hover {
+      opacity: 0.9;
+    }
+  }
 }
-.login-tip {
-  font-size: 13px;
-  text-align: center;
-  color: #bfbfbf;
-}
+
 .login-code {
   width: 33%;
-  height: 38px;
+  height: 44px;
   float: right;
   img {
     cursor: pointer;
     vertical-align: middle;
+    border-radius: 8px;
   }
 }
+
 .el-login-footer {
   height: 40px;
   line-height: 40px;
@@ -204,12 +324,24 @@ export default {
   bottom: 0;
   width: 100%;
   text-align: center;
-  color: #fff;
+  color: rgba(255, 255, 255, 0.7);
   font-family: Arial;
   font-size: 12px;
   letter-spacing: 1px;
+  background: rgba(0, 0, 0, 0.1);
 }
+
 .login-code-img {
-  height: 38px;
+  height: 44px;
+}
+
+@media (max-width: 992px) {
+  .login-left {
+    display: none;
+  }
+  
+  .login-right {
+    width: 100%;
+  }
 }
 </style>

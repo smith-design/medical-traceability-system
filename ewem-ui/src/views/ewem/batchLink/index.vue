@@ -86,10 +86,14 @@
     <el-table v-loading="loading" :data="batchLinkList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="状态" align="center" prop="id" v-if="false"/>
-      <el-table-column label="批次号" align="center" prop="batch.number" />
-      <el-table-column label="环节" align="center" prop="link.name" />
-      <el-table-column label="状态" align="center" prop="status" :formatter="statusFormat" />
-      <el-table-column label="备注" align="center" prop="remark" />
+      <el-table-column label="批次号" align="center" prop="batch.number" width="120"/>
+      <el-table-column label="环节" align="center" prop="link.name" width="100"/>
+      <el-table-column label="操作人" align="center" prop="operator" width="100"/>
+      <el-table-column label="操作时间" align="center" prop="operateTime" width="160"/>
+      <el-table-column label="操作地点" align="center" prop="location" min-width="150" show-overflow-tooltip/>
+      <el-table-column label="温度(℃)" align="center" prop="temperature" width="90"/>
+      <el-table-column label="湿度(%)" align="center" prop="humidity" width="90"/>
+      <el-table-column label="状态" align="center" prop="status" :formatter="statusFormat" width="80"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -141,6 +145,48 @@
             ></el-option>
           </el-select>
         </el-form-item>
+        
+        <el-divider content-position="left">环节流通信息</el-divider>
+        
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="操作人" prop="operator">
+              <el-input v-model="form.operator" placeholder="请输入操作人"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="操作时间" prop="operateTime">
+              <el-date-picker
+                v-model="form.operateTime"
+                type="datetime"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                placeholder="选择操作时间"
+                style="width: 100%">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item label="操作地点" prop="location">
+          <el-input v-model="form.location" placeholder="请输入操作地点"/>
+        </el-form-item>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="温度(℃)" prop="temperature">
+              <el-input v-model="form.temperature" placeholder="请输入温度"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="湿度(%)" prop="humidity">
+              <el-input v-model="form.humidity" placeholder="请输入湿度"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item label="凭证图片" prop="evidence">
+          <imageUpload v-model="form.evidence"/>
+        </el-form-item>
+        
+        <el-divider content-position="left">扩展属性</el-divider>
+        
         <!-- 动态增加属性 -->
         <el-row>
           <div v-for="(item, index) in form.attrs" :key="index">
@@ -294,6 +340,12 @@ export default {
         batchId: undefined,
         linkId: undefined,
         attrs: [],
+        operator: undefined,
+        operateTime: undefined,
+        location: undefined,
+        evidence: undefined,
+        temperature: undefined,
+        humidity: undefined,
         status: "0",
         delFlag: undefined,
         createBy: undefined,

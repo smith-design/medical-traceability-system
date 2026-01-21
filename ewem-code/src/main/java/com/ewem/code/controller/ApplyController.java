@@ -98,4 +98,24 @@ public class ApplyController extends BaseController {
                                        @PathVariable Long[] ids) {
         return toAjax(iApplyService.deleteWithValidByIds(Arrays.asList(ids), true) ? 1 : 0);
     }
+
+    /**
+     * 审核码申请
+     */
+    @PreAuthorize("@ss.hasPermi('ewem:apply:audit')")
+    @Log(title = "码申请审核", businessType = BusinessType.UPDATE)
+    @PutMapping("/audit/{id}")
+    public AjaxResult audit(@PathVariable("id") Long id, @RequestParam("applyStatus") String applyStatus) {
+        Apply apply = iApplyService.queryById(id);
+        if (apply == null) {
+            return AjaxResult.error("申请记录不存在");
+        }
+        // 只有待审核状态(0)才能审核
+        if (!"0".equals(apply.getApplyStatus())) {
+            return AjaxResult.error("当前状态不可审核");
+        }
+        apply.setApplyStatus(applyStatus);
+        // 直接更新，绕过状态校验
+        return toAjax(iApplyService.updateById(apply) ? 1 : 0);
+    }
 }

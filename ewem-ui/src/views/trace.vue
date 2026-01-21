@@ -125,7 +125,7 @@
           this.links = data.links
           if (data.product.img !== '') {
             data.product.img.split(',').forEach((item, index) => {
-              this.productImgs.push('http://localhost' + process.env.VUE_APP_BASE_API + item)
+              this.productImgs.push(process.env.VUE_APP_BASE_API + item)
             })
           }
         }

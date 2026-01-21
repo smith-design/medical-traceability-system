@@ -105,8 +105,17 @@
         </template>
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark"/>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="200">
         <template slot-scope="scope">
+          <el-button
+            size="mini"
+            type="text"
+            icon="el-icon-check"
+            @click="handleAudit(scope.row)"
+            v-hasPermi="['ewem:apply:audit']"
+            v-if="scope.row.applyStatus === '0'"
+          >审核
+          </el-button>
           <el-button
             size="mini"
             type="text"
@@ -188,7 +197,7 @@
 </template>
 
 <script>
-  import { addApply, delApply, exportApply, getApply, listApply, updateApply } from '@/api/ewem/apply'
+  import { addApply, delApply, exportApply, getApply, listApply, updateApply, auditApply } from '@/api/ewem/apply'
   import { listBatch } from '@/api/ewem/batch'
 
   export default {
@@ -404,6 +413,29 @@
           this.download(response.msg)
           this.exportLoading = false
         }).catch(() => {
+        })
+      },
+      /** 审核按钮操作 */
+      handleAudit(row) {
+        this.$confirm('请选择审核操作', '审核码申请', {
+          distinguishCancelAndClose: true,
+          confirmButtonText: '通过',
+          cancelButtonText: '拒绝',
+          type: 'info'
+        }).then(() => {
+          // 通过审核，状态改为1（生成中）
+          auditApply(row.id, '1').then(response => {
+            this.msgSuccess('审核通过')
+            this.getList()
+          })
+        }).catch(action => {
+          if (action === 'cancel') {
+            // 拒绝，状态改为3（已拒绝）
+            auditApply(row.id, '3').then(response => {
+              this.msgSuccess('已拒绝')
+              this.getList()
+            })
+          }
         })
       }
     }

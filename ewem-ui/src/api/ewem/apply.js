@@ -51,3 +51,12 @@ export function exportApply(query) {
     params: query
   })
 }
+
+// 审核码申请
+export function auditApply(id, applyStatus) {
+  return request({
+    url: '/ewem/apply/audit/' + id,
+    method: 'put',
+    params: { applyStatus }
+  })
+}

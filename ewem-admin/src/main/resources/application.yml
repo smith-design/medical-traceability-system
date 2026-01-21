@@ -8,19 +8,21 @@ ewem:
   copyrightYear: 2021
   # 实例演示开关
   demoEnabled: true
-  # 文件路径 示例（ Windows配置D:/ewem/uploadPath，Linux配置 /home/ewem/uploadPath）
-  profile: D:/ewem/uploadPath
+  # 文件路径 示例（ Windows配置D:/ewem/uploadPath，Linux/Mac配置 /home/ewem/uploadPath）
+  # Mac配置示例: /Users/用户名/ewem/uploadPath
+  profile: /Users/mac/ewem/uploadPath
   # 获取ip地址开关
   addressEnabled: false
   # 验证码类型 math 数组计算 char 字符验证
   captchaType: math
   # 码域名,配置后不建议修改，示例（ https://域名/）
-  qrCodeDomain:
+  # 局域网测试配置：手机和电脑连接同一WiFi即可扫码
+  qrCodeDomain: https://vigorless-lavishly-loria.ngrok-free.dev/
 
 # 开发环境配置
 server:
-  # 服务器的HTTP端口，默认为8080
-  port: 8080
+  # 服务器的HTTP端口，默认为8080 (8080被Docker占用，改为8081)
+  port: 8081
   servlet:
     # 应用的访问路径
     context-path: /
@@ -66,7 +68,7 @@ spring:
     port: 6379
     # 数据库索引
     database: 0
-    # 密码
+    # 密码 (如果Redis没有密码则留空)
     password:
     # 连接超时时间
     timeout: 10s

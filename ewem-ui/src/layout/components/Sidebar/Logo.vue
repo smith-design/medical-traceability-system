@@ -35,7 +35,7 @@ export default {
   },
   data() {
     return {
-      title: '若依管理系统',
+      title: '医疗产品溯源防伪',
       logo: logoImg
     }
   }

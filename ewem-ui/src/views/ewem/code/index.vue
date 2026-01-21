@@ -71,6 +71,13 @@
           <el-button
             size="mini"
             type="text"
+            icon="el-icon-view"
+            @click="handleViewQr(scope.row)"
+          >二维码
+          </el-button>
+          <el-button
+            size="mini"
+            type="text"
             icon="el-icon-delete"
             @click="handleDelete(scope.row)"
             v-hasPermi="['ewem:code:remove']"
@@ -87,6 +94,17 @@
       :limit.sync="queryParams.pageSize"
       @pagination="getList"
     />
+
+    <!-- 二维码查看对话框 -->
+    <el-dialog title="二维码预览" :visible.sync="qrOpen" width="400px" append-to-body align="center">
+      <img :src="qrCodeUrl" style="width: 300px; height: 300px" v-if="qrCodeUrl"/>
+      <div style="margin-top: 10px; word-break: break-all;">
+        <el-link type="primary" :href="qrContent" target="_blank">{{ qrContent }}</el-link>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="qrOpen = false">关 闭</el-button>
+      </div>
+    </el-dialog>
 
     <!-- 添加或修改码管理对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
@@ -111,6 +129,10 @@
       return {
         // 遮罩层
         loading: true,
+        // 二维码弹窗
+        qrOpen: false,
+        qrCodeUrl: '',
+        qrContent: '',
         // 导出遮罩层
         exportLoading: false,
         // 选中数组
@@ -267,6 +289,15 @@
           this.exportLoading = false
         }).catch(() => {
         })
+      },
+      /** 查看二维码操作 */
+      handleViewQr(row) {
+        // 动态获取当前域名（适配局域网和公网穿透）
+        const domain = window.location.origin;
+        this.qrContent = domain + '/c?c=' + row.code;
+        // 使用免费 API 生成二维码图片
+        this.qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(this.qrContent);
+        this.qrOpen = true;
       }
     }
   }

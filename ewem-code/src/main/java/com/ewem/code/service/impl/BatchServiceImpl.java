@@ -32,7 +32,9 @@ public class BatchServiceImpl extends ServicePlusImpl<BatchMapper, Batch> implem
     @Override
     public Batch queryById(Long id) {
         Batch batch = getById(id);
-        batch.setProduct(productService.queryById(batch.getProductId()));
+        if (batch != null && batch.getProductId() != null) {
+            batch.setProduct(productService.queryById(batch.getProductId()));
+        }
         return batch;
     }
 

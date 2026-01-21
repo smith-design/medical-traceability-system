@@ -5,7 +5,6 @@ import com.ewem.code.mapper.CodeMapper;
 import com.ewem.code.service.ICodeService;
 import com.ewem.common.config.EwemConfig;
 import com.ewem.common.core.mybatisplus.ServicePlusImpl;
-import com.ewem.common.exception.CustomException;
 import com.ewem.common.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -55,14 +54,22 @@ public class CodeServiceImpl extends ServicePlusImpl<CodeMapper, Code> implement
 
     @Override
     public List<Code> export(Code code) {
-        if (StringUtils.isEmpty(EwemConfig.getQrCodeDomain())) {
-            throw new CustomException("未配置码域名");
-        }
         List<Code> codeList = this.selectCodeList(code);
         if (CollectionUtils.isEmpty(codeList)) {
             return null;
         }
-        codeList.forEach(c -> c.setCode(StringUtils.format("{}c?c={}", EwemConfig.getQrCodeDomain(), c.getCode())));
+        // 获取二维码域名，如果未配置则使用默认值
+        String qrCodeDomain = EwemConfig.getQrCodeDomain();
+        if (StringUtils.isEmpty(qrCodeDomain)) {
+            // 使用默认域名，避免报错
+            qrCodeDomain = "http://localhost:8081/";
+        }
+        // 确保域名以/结尾
+        if (!qrCodeDomain.endsWith("/")) {
+            qrCodeDomain += "/";
+        }
+        final String domain = qrCodeDomain;
+        codeList.forEach(c -> c.setCode(StringUtils.format("{}c?c={}", domain, c.getCode())));
         return codeList;
     }
 

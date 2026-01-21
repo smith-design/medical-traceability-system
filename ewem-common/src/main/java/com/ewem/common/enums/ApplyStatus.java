@@ -7,6 +7,8 @@ package com.ewem.common.enums;
  */
 public enum ApplyStatus {
 
+    PENDING("0", "待审核"),
+
     INIT("1", "初始化"),
 
     EXECUTING("2", "进行中"),

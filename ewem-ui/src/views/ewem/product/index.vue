@@ -89,12 +89,14 @@
     <el-table v-loading="loading" :data="productList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center"/>
       <el-table-column label="产品名称" align="center" prop="id" v-if="false"/>
-      <el-table-column label="产品编码" align="center" prop="code"/>
-      <el-table-column label="产品分类" align="center" prop="category.name"/>
-      <el-table-column label="产品名称" align="center" prop="name"/>
-      <el-table-column label="产品条码" align="center" prop="barCode"/>
-      <el-table-column label="状态" align="center" prop="status" :formatter="statusFormat"/>
-      <el-table-column label="备注" align="center" prop="remark"/>
+      <el-table-column label="产品编码" align="center" prop="code" width="120"/>
+      <el-table-column label="产品分类" align="center" prop="category.name" width="100"/>
+      <el-table-column label="产品名称" align="center" prop="name" min-width="150"/>
+      <el-table-column label="批准文号" align="center" prop="approvalNumber" width="150"/>
+      <el-table-column label="生产厂商" align="center" prop="manufacturer" min-width="150" show-overflow-tooltip/>
+      <el-table-column label="规格型号" align="center" prop="specification" width="100"/>
+      <el-table-column label="有效期(月)" align="center" prop="validityPeriod" width="90"/>
+      <el-table-column label="状态" align="center" prop="status" :formatter="statusFormat" width="80"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -147,6 +149,41 @@
         <el-form-item label="产品条码" prop="barCode">
           <el-input v-model="form.barCode" placeholder="请输入产品条码"/>
         </el-form-item>
+        
+        <el-divider content-position="left">医疗产品信息</el-divider>
+        
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="批准文号" prop="approvalNumber">
+              <el-input v-model="form.approvalNumber" placeholder="请输入批准文号"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="生产厂商" prop="manufacturer">
+              <el-input v-model="form.manufacturer" placeholder="请输入生产厂商"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="规格型号" prop="specification">
+              <el-input v-model="form.specification" placeholder="请输入规格型号"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="有效期(月)" prop="validityPeriod">
+              <el-input-number v-model="form.validityPeriod" :min="1" :max="120" placeholder="请输入有效期"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item label="存储条件" prop="storageCondition">
+          <el-input v-model="form.storageCondition" placeholder="请输入存储条件，如：阴凉干燥处保存"/>
+        </el-form-item>
+        <el-form-item label="使用说明" prop="usageInstruction">
+          <el-input v-model="form.usageInstruction" type="textarea" :rows="3" placeholder="请输入使用说明"/>
+        </el-form-item>
+        
+        <el-divider content-position="left">扩展属性</el-divider>
 
         <!-- 动态增加属性 -->
         <el-row>
@@ -313,6 +350,12 @@
           code: undefined,
           name: undefined,
           barCode: undefined,
+          approvalNumber: undefined,
+          manufacturer: undefined,
+          specification: undefined,
+          storageCondition: undefined,
+          validityPeriod: undefined,
+          usageInstruction: undefined,
           attrs: [],
           content: undefined,
           img: undefined,

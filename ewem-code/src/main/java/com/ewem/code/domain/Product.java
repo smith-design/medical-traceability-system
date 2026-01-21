@@ -48,6 +48,41 @@ public class Product extends BaseEntityPlus implements Serializable {
     private String barCode;
 
     /**
+     * 批准文号
+     */
+    @Excel(name = "批准文号")
+    private String approvalNumber;
+
+    /**
+     * 生产厂商
+     */
+    @Excel(name = "生产厂商")
+    private String manufacturer;
+
+    /**
+     * 规格型号
+     */
+    @Excel(name = "规格型号")
+    private String specification;
+
+    /**
+     * 存储条件
+     */
+    @Excel(name = "存储条件")
+    private String storageCondition;
+
+    /**
+     * 有效期(月)
+     */
+    @Excel(name = "有效期(月)")
+    private Integer validityPeriod;
+
+    /**
+     * 使用说明
+     */
+    private String usageInstruction;
+
+    /**
      * 产品分类
      */
     private Long categoryId;

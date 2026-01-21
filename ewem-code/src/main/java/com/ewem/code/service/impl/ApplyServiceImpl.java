@@ -63,7 +63,8 @@ public class ApplyServiceImpl extends ServicePlusImpl<ApplyMapper, Apply> implem
      * @param apply 实体类数据
      */
     private void validEntityBeforeSave(Apply apply) {
-        apply.setApplyStatus(ApplyStatus.INIT.getCode());
+        // 新增申请默认为待审核状态
+        apply.setApplyStatus(ApplyStatus.PENDING.getCode());
     }
 
     /**

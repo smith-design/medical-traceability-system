@@ -90,10 +90,18 @@
     <el-table v-loading="loading" :data="batchList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center"/>
       <el-table-column label="状态" align="center" prop="id" v-if="false"/>
-      <el-table-column label="批号" align="center" prop="number"/>
-      <el-table-column label="产品名称" align="center" prop="product.name"/>
-      <el-table-column label="状态" align="center" prop="status" :formatter="statusFormat"/>
-      <el-table-column label="备注" align="center" prop="remark"/>
+      <el-table-column label="批号" align="center" prop="number" width="150"/>
+      <el-table-column label="产品名称" align="center" prop="product.name" min-width="150"/>
+      <el-table-column label="批次状态" align="center" prop="batchStatus" width="100">
+        <template slot-scope="scope">
+          <el-tag :type="batchStatusType(scope.row.batchStatus)">{{ batchStatusText(scope.row.batchStatus) }}</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="生产日期" align="center" prop="productionDate" width="120"/>
+      <el-table-column label="过期日期" align="center" prop="expiryDate" width="120"/>
+      <el-table-column label="生产数量" align="center" prop="quantity" width="100"/>
+      <el-table-column label="生产线" align="center" prop="productionLine" width="100"/>
+      <el-table-column label="状态" align="center" prop="status" :formatter="statusFormat" width="80"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -125,20 +133,70 @@
     />
 
     <!-- 添加或修改批次对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="批次号" prop="number">
-          <el-input v-model="form.number" placeholder="请输入批号" :disabled="numberDisabled"/>
-        </el-form-item>
-        <el-form-item label="产品" prop="productId">
-          <el-select v-model="form.productId">
-            <el-option
-              v-for="item in productList"
-              :key="item.id"
-              :label="item.name"
-              :value="item.id"
-            ></el-option>
-          </el-select>
+    <el-dialog :title="title" :visible.sync="open" width="600px" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="100px">
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="批次号" prop="number">
+              <el-input v-model="form.number" placeholder="请输入批号" :disabled="numberDisabled"/>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="产品" prop="productId">
+              <el-select v-model="form.productId" style="width: 100%">
+                <el-option
+                  v-for="item in productList"
+                  :key="item.id"
+                  :label="item.name"
+                  :value="item.id"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="批次状态" prop="batchStatus">
+              <el-select v-model="form.batchStatus" placeholder="请选择批次状态" style="width: 100%">
+                <el-option label="待生产" value="0"/>
+                <el-option label="生产中" value="1"/>
+                <el-option label="已完成" value="2"/>
+                <el-option label="已作废" value="3"/>
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="生产数量" prop="quantity">
+              <el-input-number v-model="form.quantity" :min="1" style="width: 100%" placeholder="请输入生产数量"/>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item label="生产日期" prop="productionDate">
+              <el-date-picker
+                v-model="form.productionDate"
+                type="date"
+                value-format="yyyy-MM-dd"
+                placeholder="选择生产日期"
+                style="width: 100%">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="过期日期" prop="expiryDate">
+              <el-date-picker
+                v-model="form.expiryDate"
+                type="date"
+                value-format="yyyy-MM-dd"
+                placeholder="选择过期日期"
+                style="width: 100%">
+              </el-date-picker>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-form-item label="生产线" prop="productionLine">
+          <el-input v-model="form.productionLine" placeholder="请输入生产线"/>
         </el-form-item>
         <el-form-item label="状态">
           <el-radio-group v-model="form.status">
@@ -245,6 +303,11 @@
           id: undefined,
           number: undefined,
           productId: undefined,
+          batchStatus: '0',
+          productionDate: undefined,
+          expiryDate: undefined,
+          quantity: undefined,
+          productionLine: undefined,
           status: '0',
           delFlag: undefined,
           createBy: undefined,
@@ -275,6 +338,16 @@
       // 状态字典翻译
       statusFormat(row, column) {
         return this.selectDictLabel(this.statusOptions, row.status)
+      },
+      // 批次状态文本
+      batchStatusText(status) {
+        const map = { '0': '待生产', '1': '生产中', '2': '已完成', '3': '已作废' }
+        return map[status] || '未知'
+      },
+      // 批次状态标签类型
+      batchStatusType(status) {
+        const map = { '0': 'info', '1': 'warning', '2': 'success', '3': 'danger' }
+        return map[status] || 'info'
       },
       handleProduct(){
         listProduct().then(response => {
